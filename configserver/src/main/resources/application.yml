@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: "configserver"
+  profiles:
+    #active: native
+    active: git
+  cloud:
+    config:
+      server:
+        #native:
+          #search-locations: "classpath:/config"
+          #search-locations : file:///C:/environnement de developpement/microservices/selim1-spring-web/config-repo
+        git:
+          uri: https://github.com/selimlassoued/config-repo.git
+          default-label: main
+          clone-on-start: true
+server:
+  port: 9999
