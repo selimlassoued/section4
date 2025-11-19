@@ -11,6 +11,9 @@ spring:
     name: hotel
   datasource:
     url: 'jdbc:h2:mem:depdbb'
+#    url : jdbc:mysql://mysqldb:3306/test?useSSL=false&serverTimezone=UTC
+#    username: root
+#    password: root
   h2:
     console:
       enabled: true
@@ -20,9 +23,9 @@ spring:
       ddl-auto: update
   cloud:
     config:
-      enabled: false
+      enabled: true
     discovery:
-      enabled: false
+      enabled: true
   eureka:
     client:
       service-url:
