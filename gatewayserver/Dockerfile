@@ -3,6 +3,6 @@ FROM eclipse-temurin:21-jdk
 #Information around who maintains the image
 LABEL "org.opencontainers.image.authors"="selim.com"
 # Add the application's jar to the image
-COPY target/hotel-microservice-0.0.1-SNAPSHOT.jar hotel-microservice-0.0.1-SNAPSHOT.jar
+COPY target/gatewayserver-0.0.1-SNAPSHOT.jar gatewayserver-0.0.1-SNAPSHOT.jar
 # execute the application
-ENTRYPOINT ["java", "-jar", "hotel-microservice-0.0.1-SNAPSHOT.jar"]
+ENTRYPOINT ["java", "-jar", "gatewayserver-0.0.1-SNAPSHOT.jar"]
