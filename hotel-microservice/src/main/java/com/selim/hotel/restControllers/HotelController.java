@@ -18,11 +18,11 @@ import lombok.AllArgsConstructor;
 public class HotelController {
     private HotelService hotService;
 
-    @Value("${build.version}")
-    private String buildVersion;
-
-    @Autowired
-    Configuration configuration;
+//    @Value("${build.version}")
+//    private String buildVersion;
+//
+//    @Autowired
+//    Configuration configuration;
 
 
     public HotelController(HotelService hotService) {
@@ -45,16 +45,16 @@ public class HotelController {
                 hotService.getHotelByName(name),
                 HttpStatus.OK);
     }
-    @GetMapping("/version")
-    public ResponseEntity<String> version()
-    {
-        return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
-    }
-    @GetMapping("/author")
-    public ResponseEntity<String> retrieveAuthorInfo() {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(configuration.getName()+" "+configuration.getEmail() );
-    }
+//    @GetMapping("/version")
+//    public ResponseEntity<String> version()
+//    {
+//        return ResponseEntity.status(HttpStatus.OK).body(buildVersion);
+//    }
+//    @GetMapping("/author")
+//    public ResponseEntity<String> retrieveAuthorInfo() {
+//        return ResponseEntity.status(HttpStatus.OK)
+//                .body(configuration.getName()+" "+configuration.getEmail() );
+//    }
 
 
 }

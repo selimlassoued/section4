@@ -20,6 +20,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public APIResponseDto getEmployeeById(Long id) {
+        String dlocation;
         Employee employee = employeeRepository.findById(id).get();
 
         /*HotelDto hotelDto = webClient.get()
@@ -29,7 +30,12 @@ public class EmployeeServiceImpl implements EmployeeService {
                 .bodyToMono(HotelDto.class)
                 .block();*/
         HotelDto hotelDto =apiClient.getHotByName(employee.getHotName());
-
+        if (hotelDto == null) {
+            dlocation = "Undefined";
+        }
+        else{
+            dlocation=hotelDto.getHotLocation();
+        }
         EmployeeDto employeeDto=new EmployeeDto(
                 employee.getId(),
                 employee.getFirstName(),
@@ -37,7 +43,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 employee.getAge(),
                 employee.getEmail(),
                 employee.getHotName(),
-                hotelDto.getHotLocation()
+                dlocation
         );
 
         APIResponseDto apiResponseDto = new APIResponseDto();
