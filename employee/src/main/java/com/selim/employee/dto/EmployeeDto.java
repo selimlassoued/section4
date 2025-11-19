@@ -14,5 +14,4 @@ public class EmployeeDto {
     private String email;
     private String hotName;
     private String HotLocation;
-
 }

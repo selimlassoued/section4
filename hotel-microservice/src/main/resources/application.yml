@@ -5,7 +5,7 @@ spring:
   profiles:
     active: "prod"
   config:
-    import: "configserver:http://localhost:9999/"
+    import: "optional:configserver:http://localhost:9999/"
 
   application:
     name: hotel
@@ -20,9 +20,9 @@ spring:
       ddl-auto: update
   cloud:
     config:
-      enabled: true
+      enabled: false
     discovery:
-      enabled: true
+      enabled: false
   eureka:
     client:
       service-url:
@@ -35,3 +35,8 @@ management:
 eureka:
   instance:
     prefer-ip-address: true
+build :
+  version : 1.0
+author:
+  name: "selim lassoued"
+  email: "selimlassoued41@gmail.com"
