@@ -18,7 +18,7 @@ public class GatewayserverApplication {
         return routeLocatorBuilder.routes()
                 .route(p -> p
                         .path("/api/hotels/**")
-                        .uri("lb://HOTEL-MICROSERVICE"))
+                        .uri("lb://HOTEL"))
                 .route(p -> p
                         .path("/api/employees/**")
                         .filters( f -> f.circuitBreaker(config ->
