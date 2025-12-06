@@ -17,19 +17,23 @@ import reactor.core.publisher.Mono;
 @Configuration
 @EnableWebFluxSecurity
 public class SecurityConfig {
+
     @Bean
-    public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity
-                                                                    serverHttpSecurity) {
-        serverHttpSecurity.authorizeExchange(exchanges -> //exchanges.pathMatchers(HttpMethod.GET).authenticated()
+    public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity serverHttpSecurity) {
+        serverHttpSecurity
+                .authorizeExchange(exchanges -> //exchanges.pathMatchers(HttpMethod.GET).authenticated()
                         exchanges.pathMatchers("/api/hotels/**").hasRole("ADMIN")
-                        .pathMatchers("/api/employees/**").hasRole("EMPLOYEE"))
-                .oauth2ResourceServer(oAuth2ResourceServerSpec ->
-                        oAuth2ResourceServerSpec
-                                //.jwt(Customizer.withDefaults()));
-                                .jwt(jwtSpec -> jwtSpec.jwtAuthenticationConverter(grantedAuthoritiesExtractor())));
-        serverHttpSecurity.csrf(csrfSpec -> csrfSpec.disable());
+                                .pathMatchers("/api/employees/**").hasRole("EMPLOYEE")
+                )
+                .oauth2ResourceServer(oauth2 -> oauth2
+                        //.jwt(Customizer.withDefaults())
+                        .jwt(jwtSpec -> jwtSpec.jwtAuthenticationConverter(grantedAuthoritiesExtractor()))
+                );
+
+        serverHttpSecurity.csrf(csrf -> csrf.disable());
         return serverHttpSecurity.build();
     }
+
 
     private Converter<Jwt, Mono<AbstractAuthenticationToken>>
     grantedAuthoritiesExtractor() {
@@ -39,5 +43,4 @@ public class SecurityConfig {
                 (new KeycloackRoleConverter());
         return new ReactiveJwtAuthenticationConverterAdapter(jwtAuthenticationConverter);
     }
-
 }

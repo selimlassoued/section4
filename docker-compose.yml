@@ -5,7 +5,7 @@ services:
     networks:
       - microservices-network
     healthcheck:
-      test: "curl --fail --silent localhost:8761/actuator/health | grep UP || exit 1"
+      test: "curl --fail --silent http://localhost:8761/actuator/health | grep UP || exit 1"
       interval: 10s
       timeout: 5s
       retries: 5
@@ -15,14 +15,35 @@ services:
     container_name: configserver
     networks:
       - microservices-network
+    environment:
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eurekaserver:8761/eureka/
     healthcheck:
-      test: "curl --fail --silent localhost:9999/actuator/health | grep UP || exit 1"
+      test: "curl --fail --silent http://localhost:9999/actuator/health | grep UP || exit 1"
       interval: 10s
       timeout: 5s
       retries: 5
     depends_on:
       eurekaserver:
         condition: service_healthy
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3.4
+    container_name: keycloak
+    ports:
+      - "8090:8080"
+    networks:
+      - microservices-network
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KC_HEALTH_ENABLED=true
+    command: start-dev
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s
 
   hotel-ms:
     build: ./hotel-microservice
@@ -33,27 +54,7 @@ services:
       - DISCOVERY_SERVICE_URL=http://eurekaserver:8761/eureka
       - CONFIG_SERVICE_URL=http://configserver:9999
     healthcheck:
-      test: "curl --fail --silent localhost:8081/actuator/health | grep UP || exit 1"
-      interval: 10s
-      timeout: 5s
-      retries: 5
-    depends_on:
-      eurekaserver:
-        condition: service_healthy
-      configserver:
-        condition: service_healthy
-
-  hotel-ms2:
-    build: ./hotel-microservice
-    container_name: hotel-ms2
-    networks:
-      - microservices-network
-    environment:
-      - DISCOVERY_SERVICE_URL=http://eurekaserver:8761/eureka
-      - CONFIG_SERVICE_URL=http://configserver:9999
-      - SERVER_PORT=8081
-    healthcheck:
-      test: "curl --fail --silent localhost:8081/actuator/health | grep UP || exit 1"
+      test: "curl --fail --silent http://localhost:8081/actuator/health | grep UP || exit 1"
       interval: 10s
       timeout: 5s
       retries: 5
@@ -72,7 +73,7 @@ services:
       - DISCOVERY_SERVICE_URL=http://eurekaserver:8761/eureka
       - CONFIG_SERVICE_URL=http://configserver:9999
     healthcheck:
-      test: "curl --fail --silent localhost:8082/actuator/health | grep UP || exit 1"
+      test: "curl --fail --silent http://localhost:8082/actuator/health | grep UP || exit 1"
       interval: 10s
       timeout: 5s
       retries: 5
@@ -94,11 +95,13 @@ services:
     environment:
       - DISCOVERY_SERVICE_URL=http://eurekaserver:8761/eureka
       - CONFIG_SERVICE_URL=http://configserver:9999
+      - KEYCLOAK_JWK_SET_URI=http://keycloak:8080/realms/master/protocol/openid-connect/certs
     healthcheck:
-      test: "curl --fail --silent localhost:8888/actuator/health | grep UP || exit 1"
+      test: "curl --fail --silent http://localhost:8888/actuator/health | grep UP || exit 1"
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 60s
     depends_on:
       eurekaserver:
         condition: service_healthy
@@ -112,3 +115,4 @@ services:
 networks:
   microservices-network:
     driver: bridge
+    name: microservices-network
